@@ -31,3 +31,8 @@ retrain:
   max_depth: null
   train_fraction: 0.7
   promote_if_better_by: 0.12
+
+monitoring:
+  psi_threshold: 0.25
+  bins: 10
+  report_path: reports/drift_report.json
