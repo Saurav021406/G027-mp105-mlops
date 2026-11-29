@@ -258,10 +258,10 @@ kubectl apply -f k8s/
 
 | Enrolment no. | Name | GitHub | Built |
 |---|---|---|---|
-| S24CSEU2576 | Kumar Saurav | [@Saurav021406](https://github.com/Saurav021406) | repo, DVC, cleaning, training, MLflow, API, CI, Kubernetes, drift and retraining |
-| S24CSEU2606 | Urjita Jain | [@Urjitaa](https://github.com/Urjitaa) | duplicate and leakage checks |
-| S24CSEU2605 | Lakshita Badlia | [@lakshitabadlia](https://github.com/lakshitabadlia) | spelling-variant check |
-| S24CSEU0104 | Manan Garg | [@Manan7289](https://github.com/Manan7289) | stuck-sensor check |
+| S24CSEU2576 | Kumar Saurav | [@Saurav021406](https://github.com/Saurav021406) | repo, DVC, cleaning, training, MLflow, API,
+| S24CSEU2606 | Urjita Jain | [@Urjitaa](https://github.com/Urjitaa) | duplicate and leakage checks |CI
+| S24CSEU2605 | Lakshita Badlia | [@lakshitabadlia](https://github.com/lakshitabadlia) | spelling-variant check | Kubernetes
+| S24CSEU0104 | Manan Garg | [@Manan7289](https://github.com/Manan7289) | stuck-sensor check |drift and retraining
 | S24CSEU2604 | Ruhi Mishra | [@RuhiMishra2202](https://github.com/RuhiMishra2202) | sentinel check, config and requirements |
 
 <p align="center"><sub>SCSE3040 MLOps mini project · Bennett University · Client: Bhopal Speed Parcel Hub (a made-up organisation)</sub></p>
