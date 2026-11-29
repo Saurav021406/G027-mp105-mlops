@@ -53,3 +53,54 @@ def test_find_leaking_column_flags_target_copy():
     holdout = pd.DataFrame({"f": [1, 2]})
     assert "leak" in find_leaking_column(train, holdout)
     assert find_leaking_column(train, train.drop(columns=["delivery_days"])) == {}
+
+# Tests for Urjita's duplicate and leakage validation
+
+from check_duplicates import find_duplicate_rows, duplicate_summary
+from check_leakage import check_target_leakage, check_train_test_overlap
+
+
+def test_find_duplicate_rows():
+    df = pd.DataFrame({"id": [1, 1, 2, 2, 3]})
+    result = find_duplicate_rows(df)
+    assert len(result) == 4
+
+
+def test_duplicate_summary():
+    df = pd.DataFrame({"id": [1, 1, 2, 3]})
+    result = duplicate_summary(df)
+
+    assert result["total_rows"] == 4
+    assert result["duplicate_rows"] == 1
+    assert result["unique_rows"] == 3
+    assert result["duplicate_percentage"] == 25.0
+
+
+def test_target_leakage_detected():
+    features = pd.DataFrame({
+        "id": [1, 2],
+        "delivery_days": [3, 4]
+    })
+    assert check_target_leakage(features, "delivery_days") is True
+
+
+def test_target_leakage_not_detected():
+    features = pd.DataFrame({
+        "id": [1, 2],
+        "weight": [10, 20]
+    })
+    assert check_target_leakage(features, "delivery_days") is False
+
+
+def test_train_test_overlap():
+    train = pd.DataFrame({"id": [1, 2, 3]})
+    test = pd.DataFrame({"id": [2, 4]})
+
+    assert check_train_test_overlap(train, test) == 1
+
+
+def test_no_train_test_overlap():
+    train = pd.DataFrame({"id": [1, 2]})
+    test = pd.DataFrame({"id": [3, 4]})
+
+    assert check_train_test_overlap(train, test) == 0
